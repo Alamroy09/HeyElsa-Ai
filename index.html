@@ -5,202 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HeyElsaAI Quiz</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
-
-    * {
-      box-sizing: border-box;
-      transition: all 0.3s ease;
-    }
-
     body {
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: white;
       display: flex;
       justify-content: center;
       align-items: center;
-      color: white;
-      background: linear-gradient(135deg, #0a0f24, #1e2746);
-      background-size: 300% 300%;
-      animation: gradientMove 8s ease infinite;
-    }
-
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      height: 100vh;
+      margin: 0;
     }
 
     .container {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.05);
       padding: 40px;
       border-radius: 20px;
-      box-shadow: 0 0 30px rgba(0,0,0,0.4);
-      width: 90%;
-      max-width: 600px;
       text-align: center;
-      opacity: 0;
-      transform: scale(0.95);
-      animation: fadeIn 0.7s forwards;
-    }
-
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      width: 90%;
+      max-width: 400px;
     }
 
     h1 {
-      font-size: 2rem;
-      margin-bottom: 15px;
-      letter-spacing: 1px;
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #ffffff;
     }
 
     p {
-      opacity: 0.9;
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-bottom: 25px;
     }
 
     button {
-      background: #4b7bec;
+      background: #2563eb;
       color: white;
       border: none;
+      padding: 12px 22px;
       border-radius: 10px;
-      padding: 12px 30px;
-      font-size: 16px;
       cursor: pointer;
-      box-shadow: 0 0 10px rgba(75,123,236,0.5);
+      font-size: 16px;
+      margin: 8px;
+      transition: background 0.3s ease, transform 0.2s ease;
     }
-    button:hover { background: #3867d6; }
+
+    button:hover {
+      background: #1d4ed8;
+      transform: scale(1.05);
+    }
 
     .option {
-      background: rgba(255,255,255,0.15);
-      border-radius: 8px;
-      padding: 12px;
-      margin: 10px 0;
+      display: block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 8px 0;
       cursor: pointer;
+      transition: background 0.3s;
     }
-    .option:hover { background: rgba(255,255,255,0.25); }
 
-    .hidden { display: none; }
+    .option.selected {
+      background: rgba(59, 130, 246, 0.4);
+    }
 
-    .footer {
-      margin-top: 25px;
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 20px;
       font-size: 13px;
-      color: rgba(255,255,255,0.7);
-      font-style: italic;
+      color: #94a3b8;
     }
 
-    hr {
-      border: 0.5px solid rgba(255,255,255,0.2);
-      margin-top: 25px;
-    }
-
-    .x-btn {
-      background: #1DA1F2;
-      color: white;
-      border: none;
+    .answer {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid #22c55e;
+      padding: 8px;
       border-radius: 8px;
-      padding: 10px 20px;
-      font-size: 15px;
-      cursor: pointer;
-      margin-top: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .x-btn:hover {
-      background: #0d8ae6;
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 1.6rem; }
-      button { width: 100%; padding: 14px; }
+      margin: 5px 0;
+      color: #bbf7d0;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Start Page -->
+    <div id="start-page">
+      <h1>Welcome to HeyElsaAI Quiz</h1>
+      <p>Think you know everything about the HeyElsaAI Project? Let’s find out!</p>
+      <button onclick="startQuiz()">Start Quiz</button>
+    </div>
 
-  <!-- 🟢 START PAGE -->
-  <div class="container" id="start-page">
-    <h1>Welcome to HeyElsaAI Quiz</h1>
-    <p>Think you know everything about the HeyElsaAI Project? Let’s find out!</p>
-    <button onclick="startQuiz()">Start Quiz</button>
-  </div>
+    <!-- Quiz Page -->
+    <div id="quiz-page" class="hidden">
+      <h1 id="question"></h1>
+      <div id="options"></div>
+      <button id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
 
-  <!-- 🟢 QUIZ PAGE -->
-  <div class="container hidden" id="quiz-page">
-    <h2 id="question"></h2>
-    <div id="options"></div>
-    <button id="next-btn" onclick="nextQuestion()" disabled>Next</button>
-  </div>
+    <!-- Result Page -->
+    <div id="result-page" class="hidden">
+      <h1>Quiz Completed!</h1>
+      <p id="score"></p>
+      <button onclick="showAnswers()">Show Correct Answers</button>
+      <button onclick="restartQuiz()">Restart Quiz</button>
+      <button onclick="window.open('https://x.com/heyelsaai','_blank')">Follow on X</button>
+      <div id="answers" class="hidden"></div>
+    </div>
 
-  <!-- 🟢 RESULT PAGE -->
-  <div class="container hidden" id="result-page">
-    <h2>Your Score: <span id="score"></span>/10</h2>
-    <p id="message"></p>
-    <button onclick="toggleAnswers()">Show All Correct Answers</button>
-    <div id="correct-answers" class="hidden"></div>
-    <button onclick="restartQuiz()">Restart Quiz</button>
-    <hr>
-    <button class="x-btn" onclick="window.open('https://x.com/heyelsaai','_blank')">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M18.36 2H21.5l-7.34 8.39L22 22h-6.84l-5.38-6.72L3.9 22H.75l7.83-8.94L2 2h6.91l4.86 6.03L18.36 2zM17.16 20h1.89L8.06 4H6.07l11.09 16z"/></svg>
-      Follow on X
-    </button>
-    <div class="footer">Build by <b>Rubel</b></div>
+    <footer>Build by Rubel</footer>
   </div>
 
   <script>
-    const questions = [
-      { q: "What is the main focus of HeyElsaAI?", options: ["AI-driven productivity", "Blockchain gaming", "Web3 DeFi tools", "NFT Marketplace"], answer: 0 },
-      { q: "Which technology powers HeyElsaAI?", options: ["Ethereum", "AI + Web3", "Solana", "Binance Smart Chain"], answer: 1 },
-      { q: "What type of solution does HeyElsaAI provide?", options: ["Decentralized identity", "AI workflow assistant", "Layer 2 scaling", "Metaverse building"], answer: 1 },
-      { q: "Who can benefit most from HeyElsaAI?", options: ["Developers & Teams", "Gamers", "Artists", "Traders"], answer: 0 },
-      { q: "What makes HeyElsaAI unique?", options: ["It uses only on-chain data", "Combines AI + human context", "It’s built on Bitcoin", "No-code platform"], answer: 1 },
-      { q: "Does HeyElsaAI integrate with Web3 apps?", options: ["Yes", "No", "Partially", "Only mobile"], answer: 0 },
-      { q: "What’s HeyElsaAI’s ultimate mission?", options: ["Simplify Web3 access through AI", "Create NFTs", "Host DeFi events", "Build a social network"], answer: 0 },
-      { q: "Which community does HeyElsaAI support most?", options: ["Builders & Creators", "Investors", "Gamers", "DAO voters"], answer: 0 },
-      { q: "HeyElsaAI combines AI with which ecosystem?", options: ["DeFi", "Web3", "Gaming", "SocialFi"], answer: 1 },
-      { q: "How can users stay updated on HeyElsaAI?", options: ["Discord", "Twitter (X)", "Email", "Telegram only"], answer: 1 }
+    const quizData = [
+      {
+        question: "What is HeyElsaAI primarily focused on?",
+        options: ["AI-driven education", "Web3 gaming", "Healthcare", "Blockchain security"],
+        answer: "AI-driven education"
+      },
+      {
+        question: "Which technology does HeyElsaAI integrate with for personalization?",
+        options: ["GPT models", "Solana", "Polygon", "Ethereum"],
+        answer: "GPT models"
+      },
+      {
+        question: "What is the goal of HeyElsaAI?",
+        options: ["To simplify AI for users", "To build social apps", "To promote DeFi", "To trade NFTs"],
+        answer: "To simplify AI for users"
+      },
+      {
+        question: "HeyElsaAI provides solutions mainly for:",
+        options: ["AI Learning & Tools", "Crypto Staking", "GameFi", "DeFi Protocols"],
+        answer: "AI Learning & Tools"
+      },
+      {
+        question: "What type of user experience does HeyElsaAI aim to offer?",
+        options: ["Interactive & Smart", "Complex & Technical", "Limited & Manual", "Static & Slow"],
+        answer: "Interactive & Smart"
+      }
     ];
 
     let currentQuestion = 0;
     let score = 0;
+    let selectedOption = null;
+
+    const startPage = document.getElementById("start-page");
+    const quizPage = document.getElementById("quiz-page");
+    const resultPage = document.getElementById("result-page");
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const scoreEl = document.getElementById("score");
+    const answersDiv = document.getElementById("answers");
 
     function startQuiz() {
-      document.getElementById("start-page").classList.add("hidden");
-      document.getElementById("quiz-page").classList.remove("hidden");
+      startPage.classList.add("hidden");
+      quizPage.classList.remove("hidden");
       showQuestion();
     }
 
     function showQuestion() {
-      const q = questions[currentQuestion];
-      document.getElementById("question").textContent = q.q;
-      const optionsDiv = document.getElementById("options");
-      optionsDiv.innerHTML = "";
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement("div");
-        btn.classList.add("option");
-        btn.textContent = opt;
-        btn.onclick = () => selectOption(i);
-        optionsDiv.appendChild(btn);
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+      nextBtn.disabled = true;
+
+      q.options.forEach(opt => {
+        const div = document.createElement("div");
+        div.textContent = opt;
+        div.classList.add("option");
+        div.onclick = () => selectOption(div, opt);
+        optionsEl.appendChild(div);
       });
-      document.getElementById("next-btn").disabled = true;
     }
 
-    function selectOption(selected) {
-      const q = questions[currentQuestion];
-      if (selected === q.answer) score++;
-      document.querySelectorAll(".option").forEach(opt => opt.style.pointerEvents = "none");
-      document.getElementById("next-btn").disabled = false;
+    function selectOption(div, opt) {
+      document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+      div.classList.add("selected");
+      selectedOption = opt;
+      nextBtn.disabled = false;
     }
 
     function nextQuestion() {
+      if (selectedOption === quizData[currentQuestion].answer) score++;
       currentQuestion++;
-      if (currentQuestion < questions.length) {
+      selectedOption = null;
+      if (currentQuestion < quizData.length) {
         showQuestion();
       } else {
         showResult();
@@ -208,32 +202,29 @@
     }
 
     function showResult() {
-      document.getElementById("quiz-page").classList.add("hidden");
-      document.getElementById("result-page").classList.remove("hidden");
-      document.getElementById("score").textContent = score;
-      const msg = document.getElementById("message");
-      if (score >= 8) msg.textContent = "⭐ Amazing! You truly know HeyElsaAI.";
-      else if (score >= 5) msg.textContent = "🙂 Good job! You’re learning well.";
-      else msg.textContent = "😅 Keep exploring HeyElsaAI to learn more!";
+      quizPage.classList.add("hidden");
+      resultPage.classList.remove("hidden");
+      scoreEl.textContent = `You scored ${score} out of ${quizData.length}!`;
     }
 
-    function toggleAnswers() {
-      const ansDiv = document.getElementById("correct-answers");
-      if (ansDiv.classList.contains("hidden")) {
-        ansDiv.classList.remove("hidden");
-        ansDiv.innerHTML = "<h3>Correct Answers:</h3>" +
-          questions.map((q, i) => `<p>${i+1}. ${q.options[q.answer]}</p>`).join("");
-      } else {
-        ansDiv.classList.add("hidden");
-        ansDiv.innerHTML = "";
-      }
+    function showAnswers() {
+      answersDiv.innerHTML = "";
+      quizData.forEach((q, i) => {
+        const ans = document.createElement("div");
+        ans.classList.add("answer");
+        ans.textContent = `${i + 1}. ${q.answer}`;
+        answersDiv.appendChild(ans);
+      });
+      answersDiv.classList.remove("hidden");
     }
 
     function restartQuiz() {
       currentQuestion = 0;
       score = 0;
-      document.getElementById("result-page").classList.add("hidden");
-      document.getElementById("start-page").classList.remove("hidden");
+      selectedOption = null;
+      resultPage.classList.add("hidden");
+      startPage.classList.remove("hidden");
+      answersDiv.classList.add("hidden");
     }
   </script>
 </body>
