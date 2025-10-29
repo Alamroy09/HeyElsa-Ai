@@ -51,11 +51,14 @@
     }
 
     footer {
-      position: absolute;
-      bottom: 20px;
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 0.9em;
       color: #ccc;
       font-style: italic;
+      text-align: center;
     }
 
     footer span {
@@ -158,62 +161,23 @@
     <p id="score"></p>
     <button onclick="showAnswers()">Show Correct Answers</button>
     <div id="correct-answers"></div>
+    <button onclick="restartQuiz()" style="margin-top:20px;">Restart Quiz</button>
     <a href="https://x.com/HeyElsaAI" target="_blank" class="follow-btn">Follow on X</a>
     <footer>Built by <span>Rubel</span> for HeyElsa Community ⚡</footer>
   </div>
 
   <script>
     const quizData = [
-      {
-        question: "What is HeyElsa primarily known for?",
-        options: ["AI Voice Assistant", "Next-gen Productivity AI", "Blockchain Platform", "Cloud Storage"],
-        answer: "Next-gen Productivity AI"
-      },
-      {
-        question: "Which technology powers HeyElsa’s AI solutions?",
-        options: ["Traditional ML", "Quantum AI", "Generative AI", "Blockchain"],
-        answer: "Generative AI"
-      },
-      {
-        question: "HeyElsa focuses on improving which area?",
-        options: ["Social Media", "Productivity and Workflow", "Gaming", "Entertainment"],
-        answer: "Productivity and Workflow"
-      },
-      {
-        question: "Which platform does HeyElsa engage most with its community?",
-        options: ["Instagram", "Discord", "X (Twitter)", "Reddit"],
-        answer: "X (Twitter)"
-      },
-      {
-        question: "HeyElsa AI is best described as?",
-        options: ["Crypto Wallet", "AI-powered productivity ecosystem", "DeFi App", "VR Platform"],
-        answer: "AI-powered productivity ecosystem"
-      },
-      {
-        question: "What kind of ecosystem does HeyElsa aim to build?",
-        options: ["Gaming-first", "Privacy-focused AI", "Finance-focused", "Marketing Automation"],
-        answer: "Privacy-focused AI"
-      },
-      {
-        question: "HeyElsa helps users enhance what?",
-        options: ["Data Privacy", "Work Efficiency", "Entertainment", "Finance"],
-        answer: "Work Efficiency"
-      },
-      {
-        question: "Which type of AI model does HeyElsa rely on?",
-        options: ["LLMs (Large Language Models)", "GANs", "Reinforcement AI", "CNNs"],
-        answer: "LLMs (Large Language Models)"
-      },
-      {
-        question: "HeyElsa aims to empower which group the most?",
-        options: ["Developers", "Students", "Content Creators", "All professionals"],
-        answer: "All professionals"
-      },
-      {
-        question: "HeyElsa Community is focused on?",
-        options: ["AI Collaboration & Innovation", "Web3 Gaming", "Music Creation", "VR Development"],
-        answer: "AI Collaboration & Innovation"
-      }
+      {question: "What is HeyElsa primarily known for?", options: ["AI Voice Assistant", "Next-gen Productivity AI", "Blockchain Platform", "Cloud Storage"], answer: "Next-gen Productivity AI"},
+      {question: "Which technology powers HeyElsa’s AI solutions?", options: ["Traditional ML", "Quantum AI", "Generative AI", "Blockchain"], answer: "Generative AI"},
+      {question: "HeyElsa focuses on improving which area?", options: ["Social Media", "Productivity and Workflow", "Gaming", "Entertainment"], answer: "Productivity and Workflow"},
+      {question: "Which platform does HeyElsa engage most with its community?", options: ["Instagram", "Discord", "X (Twitter)", "Reddit"], answer: "X (Twitter)"},
+      {question: "HeyElsa AI is best described as?", options: ["Crypto Wallet", "AI-powered productivity ecosystem", "DeFi App", "VR Platform"], answer: "AI-powered productivity ecosystem"},
+      {question: "What kind of ecosystem does HeyElsa aim to build?", options: ["Gaming-first", "Privacy-focused AI", "Finance-focused", "Marketing Automation"], answer: "Privacy-focused AI"},
+      {question: "HeyElsa helps users enhance what?", options: ["Data Privacy", "Work Efficiency", "Entertainment", "Finance"], answer: "Work Efficiency"},
+      {question: "Which type of AI model does HeyElsa rely on?", options: ["LLMs (Large Language Models)", "GANs", "Reinforcement AI", "CNNs"], answer: "LLMs (Large Language Models)"},
+      {question: "HeyElsa aims to empower which group the most?", options: ["Developers", "Students", "Content Creators", "All professionals"], answer: "All professionals"},
+      {question: "HeyElsa Community is focused on?", options: ["AI Collaboration & Innovation", "Web3 Gaming", "Music Creation", "VR Development"], answer: "AI Collaboration & Innovation"}
     ];
 
     let currentQuestion = 0;
@@ -284,6 +248,15 @@
       correctAnswersDiv.innerHTML = "<h3>✅ Correct Answers:</h3><ul>" +
         quizData.map(q => `<li>${q.question} <br><strong>${q.answer}</strong></li>`).join("") +
         "</ul>";
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      selectedOption = null;
+      resultContainer.style.display = "none";
+      startPage.style.display = "flex";
+      correctAnswersDiv.style.display = "none";
     }
   </script>
 </body>
