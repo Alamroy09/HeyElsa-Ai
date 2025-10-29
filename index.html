@@ -3,197 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeyElsaAI Quiz</title>
+  <title>⚡ HeyElsa Knowledge Quiz ⚡</title>
   <style>
     body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #020024, #090979, #00d4ff);
       color: white;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      margin: 0;
-    }
-
-    .container {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 40px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      width: 90%;
-      max-width: 400px;
+      overflow: hidden;
+      flex-direction: column;
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 2.5em;
+      text-align: center;
+      color: #00eaff;
+      text-shadow: 0 0 15px #00eaff, 0 0 30px #0077ff;
       margin-bottom: 10px;
-      color: #ffffff;
     }
 
     p {
-      font-size: 15px;
-      color: #cbd5e1;
-      margin-bottom: 25px;
+      text-align: center;
+      font-size: 1.1em;
+      opacity: 0.9;
+      margin: 10px 20px;
     }
 
-    button {
-      background: #2563eb;
-      color: white;
+    .btn {
+      background: linear-gradient(90deg, #0077ff, #00eaff);
       border: none;
-      padding: 12px 22px;
-      border-radius: 10px;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
       cursor: pointer;
-      font-size: 16px;
-      margin: 8px;
-      transition: background 0.3s ease, transform 0.2s ease;
+      font-size: 1em;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00eaff;
     }
 
-    button:hover {
-      background: #1d4ed8;
+    .btn:hover {
       transform: scale(1.05);
+      box-shadow: 0 0 25px #00eaff;
+    }
+
+    #quiz-container {
+      display: none;
+      text-align: center;
+      max-width: 600px;
     }
 
     .option {
-      display: block;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #00eaff;
       padding: 10px;
+      margin: 10px 0;
       border-radius: 10px;
-      margin: 8px 0;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: all 0.3s;
+    }
+
+    .option:hover {
+      background: rgba(0, 234, 255, 0.2);
     }
 
     .option.selected {
-      background: rgba(59, 130, 246, 0.4);
+      background: rgba(0, 234, 255, 0.3);
+      border: 2px solid #00eaff;
     }
 
-    .hidden {
+    #result-container {
       display: none;
+      text-align: center;
     }
 
-    footer {
+    #footer {
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #cfcfcf;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    #footer span {
+      color: #00eaff;
+    }
+
+    .btn-group {
       margin-top: 20px;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    .answer {
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid #22c55e;
-      padding: 8px;
-      border-radius: 8px;
-      margin: 5px 0;
-      color: #bbf7d0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Start Page -->
-    <div id="start-page">
-      <h1>Welcome to HeyElsaAI Quiz</h1>
-      <p>Think you know everything about the HeyElsaAI Project? Let’s find out!</p>
-      <button onclick="startQuiz()">Start Quiz</button>
-    </div>
-
-    <!-- Quiz Page -->
-    <div id="quiz-page" class="hidden">
-      <h1 id="question"></h1>
-      <div id="options"></div>
-      <button id="next-btn" onclick="nextQuestion()" disabled>Next</button>
-    </div>
-
-    <!-- Result Page -->
-    <div id="result-page" class="hidden">
-      <h1>Quiz Completed!</h1>
-      <p id="score"></p>
-      <button onclick="showAnswers()">Show Correct Answers</button>
-      <button onclick="restartQuiz()">Restart Quiz</button>
-      <button onclick="window.open('https://x.com/heyelsaai','_blank')">Follow on X</button>
-      <div id="answers" class="hidden"></div>
-    </div>
-
-    <footer>Build by Rubel</footer>
+  <div id="start-container">
+    <h1>⚡ HeyElsa Knowledge Quiz ⚡</h1>
+    <p>Test your knowledge of Elsa’s AI solutions and next-gen productivity ecosystem.<br>
+    Are you ready to prove yourself as a true community builder?</p>
+    <button class="btn" onclick="startQuiz()">Start Quiz</button>
   </div>
+
+  <div id="quiz-container">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
+  </div>
+
+  <div id="result-container">
+    <h2>🎉 Quiz Completed!</h2>
+    <p id="score"></p>
+    <div class="btn-group">
+      <button class="btn" onclick="showCorrectAnswers()">Show Correct Answers</button>
+      <button class="btn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+    <br><br>
+    <a href="https://x.com/heyelsaai" target="_blank">
+      <button class="btn">Follow on X</button>
+    </a>
+  </div>
+
+  <div id="footer">Built by <span>Rubel</span> for HeyElsa Community ⚡</div>
 
   <script>
     const quizData = [
-      {
-        question: "What is HeyElsaAI primarily focused on?",
-        options: ["AI-driven education", "Web3 gaming", "Healthcare", "Blockchain security"],
-        answer: "AI-driven education"
-      },
-      {
-        question: "Which technology does HeyElsaAI integrate with for personalization?",
-        options: ["GPT models", "Solana", "Polygon", "Ethereum"],
-        answer: "GPT models"
-      },
-      {
-        question: "What is the goal of HeyElsaAI?",
-        options: ["To simplify AI for users", "To build social apps", "To promote DeFi", "To trade NFTs"],
-        answer: "To simplify AI for users"
-      },
-      {
-        question: "HeyElsaAI provides solutions mainly for:",
-        options: ["AI Learning & Tools", "Crypto Staking", "GameFi", "DeFi Protocols"],
-        answer: "AI Learning & Tools"
-      },
-      {
-        question: "What type of user experience does HeyElsaAI aim to offer?",
-        options: ["Interactive & Smart", "Complex & Technical", "Limited & Manual", "Static & Slow"],
-        answer: "Interactive & Smart"
-      }
+      { question: "What is HeyElsaAI primarily focused on?", options: ["AI-driven education", "Web3 gaming", "Healthcare", "Blockchain security"], answer: "AI-driven education" },
+      { question: "Which technology does HeyElsaAI integrate with for personalization?", options: ["GPT models", "Solana", "Polygon", "Ethereum"], answer: "GPT models" },
+      { question: "What is the goal of HeyElsaAI?", options: ["To simplify AI for users", "To build social apps", "To promote DeFi", "To trade NFTs"], answer: "To simplify AI for users" },
+      { question: "HeyElsaAI provides solutions mainly for:", options: ["AI Learning & Tools", "Crypto Staking", "GameFi", "DeFi Protocols"], answer: "AI Learning & Tools" },
+      { question: "What type of user experience does HeyElsaAI aim to offer?", options: ["Interactive & Smart", "Complex & Technical", "Limited & Manual", "Static & Slow"], answer: "Interactive & Smart" },
+      { question: "What kind of platform is HeyElsaAI building?", options: ["Decentralized AI assistant", "NFT marketplace", "Blockchain explorer", "DEX trading platform"], answer: "Decentralized AI assistant" },
+      { question: "HeyElsaAI combines AI with which emerging ecosystem?", options: ["Web3", "IoT", "Cloud Computing", "AR/VR"], answer: "Web3" },
+      { question: "Which community does HeyElsaAI encourage to participate?", options: ["Developers & Learners", "Gamers", "Miners", "Validators"], answer: "Developers & Learners" },
+      { question: "What is HeyElsaAI’s mission?", options: ["To democratize AI access", "To launch new cryptocurrencies", "To create NFT collections", "To manage blockchain nodes"], answer: "To democratize AI access" },
+      { question: "Which platform is HeyElsaAI most active on for updates?", options: ["X (Twitter)", "LinkedIn", "Reddit", "Discord only"], answer: "X (Twitter)" }
     ];
 
     let currentQuestion = 0;
     let score = 0;
     let selectedOption = null;
 
-    const startPage = document.getElementById("start-page");
-    const quizPage = document.getElementById("quiz-page");
-    const resultPage = document.getElementById("result-page");
-    const questionEl = document.getElementById("question");
-    const optionsEl = document.getElementById("options");
-    const nextBtn = document.getElementById("next-btn");
-    const scoreEl = document.getElementById("score");
-    const answersDiv = document.getElementById("answers");
-
     function startQuiz() {
-      startPage.classList.add("hidden");
-      quizPage.classList.remove("hidden");
+      document.getElementById("start-container").style.display = "none";
+      document.getElementById("quiz-container").style.display = "block";
       showQuestion();
     }
 
     function showQuestion() {
-      const q = quizData[currentQuestion];
-      questionEl.textContent = q.question;
-      optionsEl.innerHTML = "";
-      nextBtn.disabled = true;
+      const questionData = quizData[currentQuestion];
+      document.getElementById("question").innerText = questionData.question;
 
-      q.options.forEach(opt => {
-        const div = document.createElement("div");
-        div.textContent = opt;
-        div.classList.add("option");
-        div.onclick = () => selectOption(div, opt);
-        optionsEl.appendChild(div);
+      const optionsContainer = document.getElementById("options");
+      optionsContainer.innerHTML = "";
+
+      questionData.options.forEach(option => {
+        const btn = document.createElement("div");
+        btn.classList.add("option");
+        btn.innerText = option;
+
+        btn.onclick = () => {
+          document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedOption = option;
+        };
+
+        optionsContainer.appendChild(btn);
       });
     }
 
-    function selectOption(div, opt) {
-      document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
-      div.classList.add("selected");
-      selectedOption = opt;
-      nextBtn.disabled = false;
-    }
-
     function nextQuestion() {
+      if (!selectedOption) {
+        alert("Please select an option before moving to the next question!");
+        return;
+      }
+
       if (selectedOption === quizData[currentQuestion].answer) score++;
       currentQuestion++;
       selectedOption = null;
+
       if (currentQuestion < quizData.length) {
         showQuestion();
       } else {
@@ -202,29 +192,25 @@
     }
 
     function showResult() {
-      quizPage.classList.add("hidden");
-      resultPage.classList.remove("hidden");
-      scoreEl.textContent = `You scored ${score} out of ${quizData.length}!`;
-    }
-
-    function showAnswers() {
-      answersDiv.innerHTML = "";
-      quizData.forEach((q, i) => {
-        const ans = document.createElement("div");
-        ans.classList.add("answer");
-        ans.textContent = `${i + 1}. ${q.answer}`;
-        answersDiv.appendChild(ans);
-      });
-      answersDiv.classList.remove("hidden");
+      document.getElementById("quiz-container").style.display = "none";
+      document.getElementById("result-container").style.display = "block";
+      document.getElementById("score").innerText = `You scored ${score} out of ${quizData.length}!`;
     }
 
     function restartQuiz() {
       currentQuestion = 0;
       score = 0;
       selectedOption = null;
-      resultPage.classList.add("hidden");
-      startPage.classList.remove("hidden");
-      answersDiv.classList.add("hidden");
+      document.getElementById("result-container").style.display = "none";
+      document.getElementById("quiz-container").style.display = "block";
+      showQuestion();
+    }
+
+    function showCorrectAnswers() {
+      let correctList = quizData.map(
+        (q, i) => `${i + 1}. ${q.answer}`
+      ).join("\n");
+      alert("✅ Correct Answers:\n\n" + correctList);
     }
   </script>
 </body>
